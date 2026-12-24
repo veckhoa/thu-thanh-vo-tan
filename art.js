@@ -48,7 +48,7 @@ function bike(g,p,o={}){g.save();g.lineJoin=g.lineCap='round';El(g,50,113,46,5,'
  for(const x of[18,84]){El(g,x,98,14,14,'#17181a',4);El(g,x,98,7,7,'#5a5e60',2);S_(g,`M${x-7*cos(p.t*.8)} ${98-7*sin(p.t*.8)}L${x+7*cos(p.t*.8)} ${98+7*sin(p.t*.8)}`,0,2)}
  S_(g,'M20 96L40 76L70 76L84 98L62 100L46 100Z','#3a3d40');S_(g,'M36 74C36 64 48 66 54 68L74 66L80 76L66 84L42 82Z',o.c||'#8d2a22');S_(g,'M12 72L40 70L42 77L16 80Z','#26201e');S_(g,'M72 70L84 98M74 68L68 54L78 52',0,5,'#77716a');El(g,82,72,5,6,'#ffe9a0',2.4);
  S_(g,'M88 84L120 70L112 88L92 94Z','#aeb4b6');blood(g,[[108,80,4]]);S_(g,'M8 100L-6 96L-4 102L10 105Z','#77716a',2.4);
- o.over?.(g);g.translate(-8,4-(p.bob||0));g.scale(.86,.86);man(g,{...ART.rider,sit:1},{...p,leg:0,bob:0});limb(g,[[50,80],[72,84],[68,104]],9,'#26282c');boot(g,68,106,'#17140f');g.restore()}
+ o.over?.(g);g.translate(-8,4-(p.bob||0));g.scale(.86,.86);man(g,{...(o.sk?dress(ART.rider,o.sk):ART.rider),sit:1},{...p,leg:0,bob:0});limb(g,[[50,80],[72,84],[68,104]],9,'#26282c');boot(g,68,106,'#17140f');g.restore()}
 /* ---- lính của nhà đã tiến hóa ---- */
 Object.assign(ART,{
  'dan+0':{...ART.dan,coat:'#3a4a34',chest(g){S_(g,'M38 50L66 48L67 66L39 68Z','#6a4a2a',2.2);S_(g,'M40 58H66',0,2.4,'#c8a04a')},hat(g){S_(g,'M36 26C34 6 48 -2 58 -1C73 0 79 11 78 22L84 25L82 29L62 24C52 22 42 24 36 28Z','#c03a22');S_(g,'M52 4L62 3L63 13L53 14Z','#e8c65a',1.6)},gun(g){S_(g,'M24 11L20 5L56 -30L62 -24Z','#6a4a30');S_(g,'M48 -38C62 -42 74 -34 76 -20L62 -18L52 -28Z','#b8bec2');blood(g,[[68,-26,5]])}},
@@ -64,7 +64,7 @@ Object.assign(ART,{
  'arch+0':{...ART.arch,coat:'#4a3a30',gun(g,p){S_(g,'M-34 -24L56 -30L56 -6L-34 -2L-42 2L-42 -28Z','#4a4f44');S_(g,'M20 -28V-4M-10 -25V-3',0,3,'#c8a04a');S_(g,'M56 -34L74 -32L92 -18L74 -4L56 -3Z',p.hit?'#15171a':'#c8302a');S_(g,'M6 -4L10 9L17 8L15 -5Z','#26282a',2);if(p.hit){flash(g,58,-18);El(g,-50,-14,14,10,'#c9c4b888',0)}}},
  'arch+1':{...ART.arch,coat:'#34424a',gun(g,p){S_(g,'M-20 -32L50 -36L50 -2L-20 2Z','#3a464c');for(const y of[-28,-17,-6]){El(g,51,y,3,4.600,'#101213',2);if(!p.hit)S_(g,`M51 ${y-3}L62 ${y}L51 ${y+3}Z`,'#c8302a',1.6)}S_(g,'M-14 -20L46 -24M-14 -9L46 -13',0,2);S_(g,'M6 1L10 12L17 11L15 0Z','#26282a',2);if(p.hit)flash(g,54,-16)}}});
 const BK={'knight+0':{c:'#4a5258',over(g){S_(g,'M66 46L104 58L112 92L78 88Z','#7a848a');S_(g,'M72 54L104 64M76 70L108 78',0,2.400,'#2a2e32');for(const y of[62,74,86])S_(g,`M108 ${y}L126 ${y+3}L110 ${y+8}Z`,'#b8bec2',2);S_(g,'M6 74L34 64L38 92L10 96Z','#6a747a')}},'knight+1':{c:'#d8a01a',over(g){S_(g,'M-2 84C-18 78 -26 84 -40 80C-28 90 -30 94 -42 98C-24 98 -14 98 -2 92Z','#ff8a2a',1.6);S_(g,'M-2 86C-12 84 -18 87 -24 87C-18 91 -10 92 -2 90Z','#ffe27a',0);S_(g,'M44 70L70 68L66 80L46 79Z','#1b1b1c',1.6)}}};
-function unit(g,k,p){if(k.startsWith('knight'))bike(g,p,BK[k]);else man(g,ART[k],p)}
+function unit(g,key,p){const[k,sk]=key.split('@'),kn=k.startsWith('knight');if(kn)bike(g,p,sk?{...BK[k],c:SKIN[sk].b,sk}:BK[k]);else man(g,sk?dress(ART[k],sk):ART[k],p)}
 /* ---- bẫy ---- */
 const TRAPA={
  wire(g){for(const x of[-28,0,28])S_(g,`M${x-4} 10L${x+4} -10M${x+4} 10L${x-4} -10`,0,4.400,'#5a4030');for(const[y,c]of[[-5,'#9aa0a4'],[4,'#c8cdd0']]){let d=`M-34 ${y}`;for(let i=0;i<9;i++)d+=`c1 -9 9 -9 7.600 0c-1 6 -6 4 -4 -1`;S_(g,d,0,3);S_(g,d,0,1.500,c)}},
