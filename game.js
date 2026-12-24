@@ -34,7 +34,7 @@ const EL_=[null,{k:'heal',n:'Kẻ chữa lành',c:'#6ae07a',e:'hồi máu cho c�
 /* đêm đặc biệt */
 const SN_={
  run:{n:'Đêm săn mồi',e:'Chỉ toàn Kẻ chạy'},crow:{n:'Đêm quạ',e:'Chỉ toàn Quạ biến dị, bay qua đầu lính'},dark:{n:'Đêm mất điện',e:'Súng chỉ bắn được chỗ đèn pha rọi tới'},
- few:{n:'Đêm thiếu gỗ',e:'Chỉ xây được 5 nhà, giá nâng nhà giảm 45%'},elite:{n:'Đêm tinh nhuệ',e:'Zombie tinh nhuệ đông gấp đôi'},toxic:{n:'Đêm dịch hạch',e:'Toàn Xác sưng và Kẻ phun axit'}};
+ few:{n:'Đêm thiếu gỗ',e:'Chỉ xây được 8 nhà, giá nâng nhà giảm 45%'},elite:{n:'Đêm tinh nhuệ',e:'Zombie tinh nhuệ đông gấp đôi'},toxic:{n:'Đêm dịch hạch',e:'Toàn Xác sưng và Kẻ phun axit'}};
 Object.assign(SN_,{fog:{n:'Đêm sương mù',e:'Súng bắn gần hơn 40%, Kẻ chạy lần đầu xuất hiện'},grave:{n:'Đêm gọi hồn',e:'Cứ 8 giây, xác chết lại đứng dậy'},blood:{n:'Mưa máu',e:'Zombie cắn đau hơn 20% và kéo tới đông hơn'},all:{n:'Cơn bão trước trận cuối',e:'Mọi loại zombie cùng kéo tới, dày đặc'}});
 // đêm đặc biệt theo cốt truyện, từ đêm 31 thì xoay vòng
 const SNS={5:'fog',9:'elite',12:'crow',14:'dark',17:'grave',18:'toxic',22:'blood',24:'run',25:'elite',27:'few',29:'all'},SNK=['run','crow','dark','few','elite','toxic','fog','grave','blood'],snOf=s=>{if(s<=30)return SNS[s]||'';const m=s%5;return s%10===0||m!==4&&m!==2?'':SNK[(floor(s/5)*2+(m===4?0:-1))%9]};
@@ -69,7 +69,9 @@ const BOSS=BALL.map(k=>({k,n:BNM[k]}));
 // T: giây đếm ngược tới boss. Boss tới cũng là lúc địch hết viện binh: hạ boss là thắng, zombie còn lại chết theo. Đêm 10, 20, 30... là boss lớn
 const isBig=s=>s%10===0,bossOf=s=>{const k=bossAt(s);return{k,n:BNM[k]+(s>30?' Đột Biến':'')}};
 const DEN=s=>1+1.15*clamp((s-3)/9,0,1); // zombie đông dần, vật tư và xu mỗi con giảm bớt cho cân
-const SC_=s=>({hp:pow(1.142,s-1)*(1+2.3*clamp((s-2)/9,0,1))*([.8,.92][s-1]||1),d:pow(1.09,s-1)*(1+1.2*clamp((s-2)/9,0,1))*([.8,.92][s-1]||1),boss:2500*pow(1.24,s-1)*min(1,.16+.1*s)*(isBig(s)?2.2:1),pack:(2.5*pow(1.17,s-1)+s*1.35)*DEN(s),x:1/pow(DEN(s),.6),T:min(120,56+(s-1)*7)});
+// sau đêm 20 zombie mạnh lên chậm lại để đi hết 30 đêm được mà không phải cày quá lâu
+const ES=s=>s<=20?s:20+(s-20)*.6;
+const SC_=s=>({hp:pow(1.142,ES(s)-1)*(1+2.3*clamp((s-2)/9,0,1))*([.8,.92][s-1]||1),d:pow(1.09,ES(s)-1)*(1+1.2*clamp((s-2)/9,0,1))*([.8,.92][s-1]||1),boss:2500*pow(1.24,ES(s)-1)*min(1,.16+.1*s)*(isBig(s)?2.2:1),pack:(2.5*pow(1.17,ES(s)-1)+s*1.35)*DEN(s),x:1/pow(DEN(s),.6),T:min(120,56+(s-1)*7)});
 
 /* ---- thời tiết và hiện tượng siêu nhiên: g=1 lợi, g=-1 hại, g=0 hai mặt ---- */
 const E_={
@@ -163,7 +165,7 @@ const zoomOf=s=>s<10?1:s<20?1.2:s<30?1.4:1.55;let ZM=1,DY=48;const capF=()=>roun
 const ROW=5,NT=15,YMIN=-.3,YMAX=4.25,CAPU=260,CAPF=210,hornT=()=>9*(B&&B.s>25&&B.s<31?.9:1)*(1-.04*L('rate'))*(1-.05*C('early'));
 const on=k=>B.ev&&B.ev.k===k||k==='fog'&&B.sn==='fog';
 function newBattle(s,co){B=null;ZM=zoomOf(s);DY=48*ZM;const q=SC_(s),sn=snOf(s);if(co){B={lv:co.lv,cards:co.cards};B.P=co.P;const n=PN()-1;q.p1=q.pack;q.pack*=1+.5*n;q.boss*=1+.9*n;q.hp*=1+.1*n;q.x/=pow(1+.5*n,.5)}
- if(sn){q.x*=1.4;q.p1=(q.p1||q.pack)*{crow:.8,run:.9,toxic:.7,few:.85,dark:.85,elite:.85,fog:.95,grave:.8,blood:1.12,all:1.15}[sn];q.pack*={crow:.8,run:.9,toxic:.7,few:.85,dark:.85,elite:.85,fog:.95,grave:.8,blood:1.12,all:1.15}[sn]}
+ if(sn){q.x*=1.4;q.p1=(q.p1||q.pack)*{crow:.8,run:.9,toxic:.7,few:.65,dark:.85,elite:.85,fog:.95,grave:.8,blood:1.12,all:1.15}[sn];q.pack*={crow:.8,run:.9,toxic:.7,few:.65,dark:.85,elite:.85,fog:.95,grave:.8,blood:1.12,all:1.15}[sn]}
  q.gate=round((100+L('wall')*25)*(1+.12*C('gate'))*(1+.2*RB('wall')));const ne=s<3?0:min(6,1+floor(s/5))*(sn==='elite'?2:1);const T0=q.T;B={lv:co?.lv,cards:co?.cards,co:co&&!co.vs?1:0,vs:co?.vs?1:0,vk:0,bombs:[],emp:0,sg:6,tz:1,rd:0,P:co?.P||null,fx:0,fcd:0,sn,traps:[],zones:[],keo:0,gfs:LE?[rnd(16,30),rnd(.5,.75)*T0]:[],tn:0,els:Array.from({length:ne},(_,i)=>12+(T0-16)*(i+.6)/ne+rnd(-3,3)),id:++bid,s,q,t:0,T:q.T,go:0,gold:startGold(L('start'))+6*C('stock')+12*RB('gold'),xu:0,gate:q.gate,tiles:Array(NT).fill(null),units:[],foes:[],shots:[],dead:[],boss:null,done:0,next:.5,ph:-1,w:Array(ROW).fill(1),w2:null,cd:[0,0,0],rage:0,tor:null,reg:0,wa:0,wk:0,ins:0,kills:0,bossSeen:0,horn:2,hn:0,free:L('free'),ev:null,evs:0,last:'',guards:Array.from({length:L('warc')},(_,j,n=L('warc'))=>({x:-1+(j%2)*3,y:-.05+(j+.5)*4.3/n-.1,cd:rnd(.3,1),atk:0,ph:random()*9}))};if(B.P)for(const p of B.P)if(p){p.gold=B.gold;p.st=[0,0,0,0,0]}pickLanes();EV.length=0}
 function pickLanes(){const w=Array(ROW).fill(.3),a=floor(random()*ROW);w[a]+=2;if(B.s>1)w[(a+1+floor(random()*(ROW-1)))%ROW]+=1.3;if(B.s>10)w[floor(random()*ROW)]+=1;B.w2=w}
 const nbs=i=>{const r=floor(i/3),c=i%3,o=[];if(r)o.push(i-3);if(r<ROW-1)o.push(i+3);if(c)o.push(i-1);if(c<2)o.push(i+1);return o};
@@ -179,7 +181,7 @@ function info(i){const h=B.tiles[i];if(!h)return null;const D=H_[h.k],b=bonus(i)
 const same=k=>B.tiles.filter(h=>h&&h.k===k).length,off=()=>1-.04*L('cheap');
 const priceB=k=>k==='dan'&&B.free>0?0:max(1,round(H_[k].c*pow(1.5,same(k))*off()*(rl()==='eng'?.88:1))); // xây trùng loại thì đắt dần
 const priceU=i=>{const h=B.tiles[i];return max(1,round(H_[h.k].c*pow(1.55,h.lv-1)*pow(1.03,h.lv*h.lv/4)*off()*(B.sn==='few'?.55:1)*(rl()==='eng'?.88:1)))};
-const full=()=>B.sn==='few'&&B.tiles.filter(Boolean).length>=5;
+const full=()=>B.sn==='few'&&B.tiles.filter(Boolean).length>=8;
 const priceS=i=>floor(B.tiles[i].paid*(.5+.1*L('sell')));
 function build(i,k){if(B.done||B.tiles[i]||!L(k)||full())return 0;const p=priceB(k);if(B.gold<p)return 0;B.gold-=p;if(k==='dan'&&B.free>0)B.free--;cnt('build');B.tiles[i]={o:W,k,lv:1,paid:p,f:3,pop:.4};if(!B.go){B.go=1;const n=L('van')*5;for(let j=0;j<n;j++)put('dan',rnd(20,60),rnd(YMIN,YMAX),1);if(n)ev('say',0,0,'Tiên phong xông ra!')}ev('build',i);return 1}
 function lift(i,paid){const h=B.tiles[i];h.paid+=paid;h.lv++;h.pop=.4;ev('build',i)}

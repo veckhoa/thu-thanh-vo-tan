@@ -49,7 +49,7 @@ async function peerT(code,host){await lib();const ID='k22thanh-'+code.toLowerCas
 /* ---- mã hóa quân và zombie: 9 byte mỗi con ---- */
 const KT=[];for(const k of HK)for(const e of[undefined,0,1])for(const s of['',...SKS])KT.push({sk:(e>=0?k+'+'+e:k)+(s?'@'+s:''),k,e,D:dOf(k,e)});for(const k in F_)FOEART[k].forEach((_,i)=>KT.push({sk:k+i,k,f:F_[k]}));for(const b of BOSS)for(const c of'BC')KT.push({sk:c+b.k,k:b.k,f:{},boss:1,p2:c==='C'});
 const KI=Object.fromEntries(KT.map((t,i)=>[t.sk,i])),X0=40;
-const VER=17,MAXP=4,RAWX=['build','wk','evo','chat','gift','fixed'],UID=Array.from({length:12},()=>'abcdefghijklmnopqrstuvwxyz'[floor(random()*26)]).join('');
+const VER=18,MAXP=4,RAWX=['build','wk','evo','chat','gift','fixed'],UID=Array.from({length:12},()=>'abcdefghijklmnopqrstuvwxyz'[floor(random()*26)]).join('');
 let role='eng';try{const r=localStorage.getItem('thuthanh.vaitro');if(Object.hasOwn(ROLE,r))role=r}catch{}
 /* Chủ phòng giữ danh sách mates: id kết nối -> người chơi (slot 1..3). Khách giữ list nhận từ chủ phòng. */
 const Net={on:0,host:0,code:'',tr:null,mates:new Map(),list:[],slot:0,night:0,
