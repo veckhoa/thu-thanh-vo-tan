@@ -141,7 +141,7 @@ function relief(c,s,k=1){const w=c.width,h=c.height,g=c.getContext('2d'),blk=sil
  g.globalCompositeOperation='overlay';g.globalAlpha=.55;const N=mk(w,h),q=N.getContext('2d');q.fillStyle=q.createPattern(noise(),'repeat');q.fillRect(0,0,w,h);q.globalCompositeOperation='destination-in';q.drawImage(blk,0,0);g.drawImage(N,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 // bóng đổ dài theo đúng dáng nhân vật, ngả về phía xa đèn
 function cast(c,s,ay){const h=ay*s,w=c.width+h*.95,m=mk(w,h*.42+4),g=m.getContext('2d');g.setTransform(1,0,-.9,-.36,h*.9,h*.36+1);g.drawImage(silh(c,'#020204'),0,0);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';const G=g.createLinearGradient(0,0,0,m.height);G.addColorStop(0,'#000');G.addColorStop(1,'#0004');g.fillStyle=G;g.fillRect(0,0,m.width,m.height);return m}
-function bake(fn,px,flip){const s=px/BH,o=[],sh=[],ay=OY+112;LW=.58;for(const p of FR){let c=mk(BW*s,BH*s),g=c.getContext('2d');if(flip){g.translate(BW*s,0);g.scale(-1,1)}g.scale(s,s);g.translate(OX,OY);fn(g,p);relief(c,s);o.push(c);sh.push(cast(c,s,ay))}LW=1;return{f:o,sh,ax:flip?BW-OX-50:OX+50,ay,sw:ay*.95}}
+function bake(fn,px,flip,frs=FR){const s=px/BH,o=[],sh=[],ay=OY+112;LW=.58;for(const p of frs){let c=mk(BW*s,BH*s),g=c.getContext('2d');if(flip){g.translate(BW*s,0);g.scale(-1,1)}g.scale(s,s);g.translate(OX,OY);fn(g,p);relief(c,s);o.push(c);sh.push(cast(c,s,ay))}LW=1;return{f:o,sh,ax:flip?BW-OX-50:OX+50,ay,sw:ay*.95}}
 function bakeHouse(k,px){const s=px/136,c=mk(120*s,136*s),g=c.getContext('2d');g.scale(s,s);g.translate(10,38);g.lineJoin=g.lineCap='round';LW=.7;El(g,50,93,46,6,'#00000077',0);HOUSE[k](g);LW=1;relief(c,s,1.5);return c}
 
 /* ---- chiến trường đêm ---- */
