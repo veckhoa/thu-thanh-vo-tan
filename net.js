@@ -31,7 +31,7 @@ async function peerT(code,host){await lib();const ID='k22thanh-'+code.toLowerCas
 /* ---- mã hóa quân và zombie: 9 byte mỗi con ---- */
 const KT=[];for(const k of HK)for(const e of[undefined,0,1])KT.push({sk:e>=0?k+'+'+e:k,k,e,D:dOf(k,e)});for(const k in F_)FOEART[k].forEach((_,i)=>KT.push({sk:k+i,k,f:F_[k]}));for(const b of BOSS)for(const c of'BC')KT.push({sk:c+b.k,k:b.k,f:{},boss:1,p2:c==='C'});
 const KI=Object.fromEntries(KT.map((t,i)=>[t.sk,i])),X0=40;
-const VER=13,MAXP=4,RAWX=['build','wk','evo','chat','gift','fixed'],UID=Array.from({length:12},()=>'abcdefghijklmnopqrstuvwxyz'[floor(random()*26)]).join('');
+const VER=14,MAXP=4,RAWX=['build','wk','evo','chat','gift','fixed'],UID=Array.from({length:12},()=>'abcdefghijklmnopqrstuvwxyz'[floor(random()*26)]).join('');
 let role='eng';try{const r=localStorage.getItem('thuthanh.vaitro');if(Object.hasOwn(ROLE,r))role=r}catch{}
 /* Chủ phòng giữ danh sách mates: id kết nối -> người chơi (slot 1..3). Khách giữ list nhận từ chủ phòng. */
 const Net={on:0,host:0,code:'',tr:null,mates:new Map(),list:[],slot:0,night:0,
@@ -100,7 +100,7 @@ window.Net=Net;
 function lobby(){const o=Net.on,c=$('cod');c.dataset.o=o?1:0;set($('cc'),Net.code.toUpperCase());const n=Net.list.length;set($('cm'),Net.msg||(o?Net.host?n<2?'Gửi mã này cho bạn bè, họ bấm Rủ bạn rồi nhập mã.':n<MAXP?'Có thể chờ thêm hoặc vào trận luôn. Ai vào sau vẫn nhảy vào giữa trận được.':'Đủ 4 người rồi.':Net.hostId?'Chờ chủ phòng bấm vào trận. Trong lúc đó bạn đổi vai trò được.':'Đang tìm chủ phòng...':'Tối đa 4 người giữ chung một rào chắn. Mỗi người có túi vật tư và vai trò riêng, càng đông thì zombie càng nhiều.'));
  const L_=$('cl');L_.textContent='';for(const p of Net.list){const e=document.createElement('div'),b=document.createElement('b'),r=document.createElement('span');e.style.setProperty('--c',PCOL[p.s]);b.textContent=p.name+(p.s===Net.slot?' (bạn)':'');r.textContent=ROLE[p.role].n;e.append(b,r);if(Net.host&&p.s){const k=document.createElement('button');k.textContent='✕';k.setAttribute('aria-label','Mời ra');k.onclick=()=>Net.kick(p.s);e.append(k)}L_.append(e)}
  $('cr').innerHTML=Object.entries(ROLE).map(([k,r])=>`<button data-r="${k}" class="${k===role?'on':''}">${r.n}</button>`).join('');set($('ce'),ROLE[role].e+'.');set($('cs'),'Đêm '+(Net.host?S.stage:Net.night||'?'));dis($('cpv'),!Net.host||S.stage<=1);dis($('cnx'),!Net.host||S.stage>S.clear);
- $('cgo').hidden=!(o&&Net.host);set($('cgo'),n>1?'Vào trận '+n+' người':'Vào trận một mình');$('csh').hidden=!(o&&Net.host&&n<MAXP&&ON_WEB);for(const i of['cnew','cjoin'])dis($(i),!!Net.busy);if($('cn')!==document.activeElement)$('cn').value=S.name;if(scr==='home')Net.home()}
+ $('cgo').hidden=!(o&&Net.host);set($('cgo'),n>1?'Vào trận '+n+' người':'Vào trận một mình');$('csh').hidden=!(o&&Net.host&&n<MAXP&&ON_WEB);for(const i of['cnew','cjoin'])dis($(i),!!Net.busy);if($('cn')!==document.activeElement)$('cn').value=S.name;if(scr==='home')Net.home();if(scr==='menu')menu()}
 const setName=v=>{S.name=v.replace(/\s+/g,' ').trim().slice(0,16);save();tellMe()},tellMe=()=>{if(!Net.on)return;if(Net.host)Net.share();else Net.tr?.send({k:'me',p:Net.me()})};
 $('cr').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;try{localStorage.setItem('thuthanh.vaitro',role)}catch{}tellMe();lobby()};
 $('cpv').onclick=()=>{S.stage--;Net.share()};$('cnx').onclick=()=>{S.stage++;Net.share()};
@@ -120,4 +120,5 @@ $('sayb').innerHTML='<button data-p="1">Chỉ chỗ trên đường</button>'+SA
 $('sayb').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('sayb').hidden=true;if(b.dataset.p){pick='ping';sel=null;say('Chạm vào chỗ cần chỉ',1300)}else Do('chat',+b.dataset.i)};
 {const m=/[?&]phong=([a-z0-9]{4})\b/i.exec(location.search);if(m&&ON_WEB)setTimeout(()=>{$('cod').classList.add('s');$('ci').value=m[1];lobby()},700)}
 if(scr==='home'&&cur)home();
+if(scr==='menu')menu();
 $('menu').querySelector('p').append(' Bản '+VER+'.');

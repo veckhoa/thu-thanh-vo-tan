@@ -21,12 +21,20 @@ h1,h2,p{margin:0}h1,h2{font:600 22px/1.15 Oswald,"Arial Narrow",sans-serif}
 .dlg{position:absolute;inset:0;background:#060607cc;display:none;place-items:center;padding:10px;z-index:9}.dlg.s{display:grid}
 .dlg>div{background:var(--slab);border:2px solid var(--line);box-shadow:inset 0 0 0 1.5px var(--rim);border-radius:4px;padding:14px 18px;width:100%;max-width:440px;max-height:100%;overflow:auto;display:grid;gap:10px;text-align:center}
 #cod[data-o="0"] .two{grid-template-columns:1fr}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-main{display:none;height:100%}[data-s=home] #home{display:grid}[data-s=fight] #fight{display:grid}
+main{display:none;height:100%}[data-s=home] #home,[data-s=menu] #main{display:grid}[data-s=fight] #fight{display:grid}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-s="home">
+<body data-s="menu">
 <div id="stage">
+<style>
+#main{position:relative;grid-template-columns:minmax(230px,34%);align-content:center;justify-content:start;gap:clamp(12px,calc(var(--h)*0.04),34px);padding:0 0 0 clamp(26px,calc(var(--w)*0.06),96px);background:#0b0a0c;overflow:hidden}
+#mnc{position:absolute;inset:0;width:100%;height:100%}#main>.fog{position:absolute;inset:0 auto 0 0;width:200%;pointer-events:none;background:radial-gradient(ellipse 16% 22% at 14% 84%,#c0343426,#0000),radial-gradient(ellipse 18% 20% at 38% 90%,#b8c4c42e,#0000),radial-gradient(ellipse 16% 22% at 64% 84%,#c0343426,#0000),radial-gradient(ellipse 18% 20% at 88% 90%,#b8c4c42e,#0000);animation:drift 40s linear infinite}
+#main h1{position:relative;font-size:clamp(38px,calc(var(--h)*0.125),84px);line-height:.98;color:#e8e0cf;text-shadow:0 3px 0 #0c0b0d,0 0 26px #c0202a88}#main h1 b{display:block;font-weight:600;color:#d8323a}
+#mm{position:relative;display:grid;gap:clamp(7px,calc(var(--h)*0.02),14px)}#mm button{min-height:clamp(44px,calc(var(--h)*0.125),64px);font-size:clamp(18px,calc(var(--h)*0.05),26px);text-align:left;padding:4px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1c1e1fe0}#mm button:hover{background:#34383a}#mm .hotb{background:var(--red)}#mm .hotb:hover{background:#b8242c}#mm small{font:500 .68em/1 Barlow,sans-serif;color:#f0d8c0}
+</style>
+<main id="main"><canvas id="mnc" aria-hidden="true"></canvas><i class="fog" aria-hidden="true"></i><h1>Thủ Thành <b>Vô Tận</b></h1>
+<div id="mm"><button id="mgo" class="hotb"><span></span><small></small></button><button id="mco"><span>Chơi với bạn</span><small></small></button><button id="rkb">Bảng xếp hạng</button><button id="more">Cài đặt</button></div></main>
 <style>
 #home{grid-template-columns:minmax(0,1fr) 248px}
 #twrap{overflow:auto;overscroll-behavior:contain;display:grid;background:#3a2c20 radial-gradient(circle at 30% 20%,#5a4630,#2c2018 75%)}
@@ -51,7 +59,7 @@ main{display:none;height:100%}[data-s=home] #home{display:grid}[data-s=fight] #f
 </style>
 <main id="home">
 <div id="twrap"><div id="tree"></div></div>
-<section id="side"><header><h1>Thủ Thành Vô Tận</h1><div class="xu"><span id="hx"></span> xu</div><div id="nav"><button id="deck">Thẻ</button><button id="cob">Rủ bạn</button><button id="rkb">Hạng</button><button id="more">Khác</button></div></header>
+<section id="side"><header><h1>Thủ Thành Vô Tận</h1><div class="xu"><span id="hx"></span> xu</div><div id="nav"><button id="deck">Thẻ</button><button id="cob">Rủ bạn</button><button id="tom">Menu</button></div></header>
 <div id="info" role="status"><h2 id="in"></h2><span id="il"></span><p id="ie"></p></div>
 <footer><button id="ib"></button><div id="stg"><button id="pv" aria-label="Đêm trước">◀</button><div><img id="si" alt=""><span><b id="st"></b><span id="sb"></span></span></div><button id="nx" aria-label="Đêm sau">▶</button></div><button id="go" class="hotb">Vào trận</button></footer></section>
 </main>
@@ -118,10 +126,10 @@ textarea{width:100%;height:54px;border:2px solid var(--rim);padding:6px;font:16p
 <div class="dlg" id="cod" data-o="0" role="dialog" aria-modal="true"><div><h2>Giữ rào cùng bạn bè</h2><p id="cm" role="status"></p><div class="out"><label class="fld">Tên của bạn<input id="cn" maxlength="16" autocomplete="off" placeholder="Tên hiện cho bạn bè"></label><div class="jn"><button id="cnew" class="hotb">Tạo phòng</button><input id="ci" maxlength="4" autocomplete="off" autocapitalize="off" placeholder="Mã phòng" aria-label="Mã phòng"><button id="cjoin">Vào phòng</button></div></div>
 <div class="in"><div class="rm"><div><div id="cc"></div><button id="csh">Gửi đường dẫn phòng</button><div class="nt"><button id="cpv" aria-label="Đêm trước">◀</button><span id="cs"></span><button id="cnx" aria-label="Đêm sau">▶</button></div><button id="cgo" class="hotb"></button></div><div><div id="cl"></div><div id="cr"></div><p id="ce"></p></div></div></div><div class="two"><button id="cout" class="in">Rời phòng</button><button id="ccl">Đóng</button></div></div></div>
 <div class="dlg" id="pause" role="dialog" aria-modal="true"><div><h2>Tạm dừng</h2><p>Bỏ trận vẫn nhận một phần xu theo quãng đã đánh.</p><div class="two"><button id="quit">Bỏ trận</button><button id="res" class="hotb">Chơi tiếp</button></div></div></div>
-<div class="dlg" id="menu" role="dialog" aria-modal="true"><div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><button id="snd"></button><button id="gore"></button><button id="mc" class="hotb">Đóng</button></div><p>Phím: 1 đến 9 và 0 chọn nhà hoặc bẫy, U nâng nhà đang chọn, Q W E dùng lệnh, F đổi tốc độ, cách để dừng, F11 toàn màn hình.</p><p>Đang chơi ở điện thoại? Lấy mã ở đó rồi dán vào đây, bấm Nạp mã.</p><textarea id="code" aria-label="Mã lưu"></textarea><div class="two"><button id="exp">Lấy mã</button><button id="imp">Nạp mã</button></div><p id="mt" role="status"></p><button id="wipe">Xóa tiến trình</button></div></div>
+<div class="dlg" id="menu" role="dialog" aria-modal="true"><div><h2>Cài đặt</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><button id="snd"></button><button id="gore"></button><button id="mc" class="hotb">Đóng</button></div><p>Phím: 1 đến 9 và 0 chọn nhà hoặc bẫy, U nâng nhà đang chọn, Q W E dùng lệnh, F đổi tốc độ, cách để dừng, F11 toàn màn hình.</p><p>Đang chơi ở điện thoại? Lấy mã ở đó rồi dán vào đây, bấm Nạp mã.</p><textarea id="code" aria-label="Mã lưu"></textarea><div class="two"><button id="exp">Lấy mã</button><button id="imp">Nạp mã</button></div><p id="mt" role="status"></p><button id="wipe">Xóa tiến trình</button></div></div>
 </div>
-<script src="art.js?v=13"></script>
-<script src="game.js?v=13"></script>
-<script src="net.js?v=13"></script>
+<script src="art.js?v=14"></script>
+<script src="game.js?v=14"></script>
+<script src="net.js?v=14"></script>
 </body>
 </html>
