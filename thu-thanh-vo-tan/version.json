@@ -1,0 +1,23 @@
+{
+ "v": 13,
+ "files": {
+  "art.js": "8cb683adf0f7dfd109f58c51d8da1ec6d9d1014acffd92757381c5034dd62256",
+  "barlow-latin-500-normal.woff2": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8",
+  "barlow-latin-600-normal.woff2": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3",
+  "barlow-latin-ext-500-normal.woff2": "3facdf66b60778c7e64693013be7799e6686b2488dad65525b4036e211ab03e0",
+  "barlow-latin-ext-600-normal.woff2": "b7f099c421968b583734bc631e6706bff8fc23908112a219f5f0e37f59b03b32",
+  "barlow-vietnamese-500-normal.woff2": "ba426fe513fa9e7e053ae6cf15132bb0ee3a076c634d0a02a0d221c66d74ea5e",
+  "barlow-vietnamese-600-normal.woff2": "d9bb523921d15e2b3fca0b22860af8b6f4a878a54c0bddd7c522588988253943",
+  "fonts.css": "ca67e093f1f20db35cc362d9b6a64768b9795049f8e84b588ffc5eac86e08a53",
+  "game.js": "19a3566c68a5c233c201eec5efdedffb399063bc4a01103df6135513ec0cda1e",
+  "index.html": "eeb2b39083b1fc1bc8ab8d0b6efe309994890dc5c8c77999dec3af530300bb56",
+  "net.js": "fd5db715d46efc1acc43a511d161eae2eb9f68d2f1e39fe049e5ce0b7f808e4c",
+  "oswald-latin-500-normal.woff2": "541b12882301dc44b73eaaed9e230709df1d299379c3594695870fc2f9e3ff0a",
+  "oswald-latin-600-normal.woff2": "f6cb541f4d9794b86145c9c3e7d778ffb78c92f8180c577e245238991503da6f",
+  "oswald-latin-ext-500-normal.woff2": "462ee3120de64195885fc33749af8610d3cd8dc4e332273fedbef92e5e43aded",
+  "oswald-latin-ext-600-normal.woff2": "80e3b97cbfb49e84fe7bb62c8dbae993dce26d6ffd92236e4f1a2c438273ba6c",
+  "oswald-vietnamese-500-normal.woff2": "f71c58ff7651d95ff00c86a288231bec70d20a53df6aa615ab3dd25860fa1014",
+  "oswald-vietnamese-600-normal.woff2": "79c8db81d80299500f3643d63278fbe6193b2ff5d2fc780cac5109d73cf8cfa6",
+  "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+ }
+}
